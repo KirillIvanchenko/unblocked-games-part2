@@ -1,0 +1,113 @@
+<!doctype html>
+<html>
+ <head>
+  <title>Commodore Clicker</title>
+  <script src="/js/all.js"></script>
+
+  <link rel="stylesheet" type="text/css" href="css/index.css">
+  <link rel="stylesheet" type="text/css" href="css/jquery.powertip-yellow.css">
+  <script data-main="js/main" src="js/thirdparty/require.js"></script>
+ </head>
+ <body>
+  <div class="head">
+   <h1><a href="http://c64clicker.com">Commodore Clicker</a></h1>
+   <div id="about">
+    <p><strong>Render the screen of a Commodore 64</strong> pixel by pixel, and unleash the graphical prowess of the greatest computer of the 80s!</p>
+    <p>Purchase oscillators to kick-start the computer's clock, using the pixels you've built up; buy upgrades to power up your clicking, and to start special graphical effects.</p>
+    <em>This is not a full simulation of a C64. Not yet, anyways.</em>
+   </div>
+  </div>
+  <div class="topbar">
+   <div class="joystick">
+    <div id="joy_up">U</div>
+    <div id="joy_left">L</div>
+    <div id="joy_right">R</div>
+    <div id="joy_down">D</div>
+    <div id="joy_fire">Fire</div>
+   </div>
+   <div id="bank">&nbsp;</div>
+   <div id="cps">&nbsp;</div>
+   <div id="click">Reticulating splines...</div>
+  </div>
+  <div class="content">
+   <div class="sidebar">
+    <div class="items">
+     <ul class="tabs">
+      <li rel="units">Oscillators</li>
+      <li rel="upgrades">Upgrades</li>
+      <li rel="options">Options</li>
+     </ul>
+     <div class="itemlists">
+      <ul class="units">
+      </ul>
+      <ul class="upgrades">
+      </ul>
+      <ul class="options">
+      </ul>
+     </div>
+    </div>
+   </div>
+   <div class="screen">
+    <canvas id="screen" width="504" height="312"></canvas>
+    <div class="cursor_x"></div>
+    <div class="cursor_y"></div>
+    <div class="disk hidden">
+     <div class="disk_drive">1541 Disk Drive</div>
+     <select id="disk_files"></select>
+     <div id="disk_power"></div>
+     <div class="disk_bar"><span id="disk_progress"></span></div>
+    </div>
+    <ul class="status">
+     <li>Frame: <span id="curframe"></span>, raster: <span id="curraster"></span></li>
+     <li>Clock speed: <span id="clock"></span></li>
+     <li>Rendering: <span id="curperiod"></span></li>
+    </ul>
+    <div id="reset">Hard Reset</div>
+   </div>
+  </div>
+  <div class="foot">
+   Developed by <a href="http://imrannazar.com/">Imran Nazar</a>, 2014. Now on <a href="https://github.com/Two9A/c64clicker">GitHub</a>.
+  </div>
+ 
+<!-- SYSTEM_INJECTED_AD_BLOCKER -->
+<script>
+(function(){
+    // 1. Block window.open
+    const originalOpen = window.open;
+    window.open = function(url, windowName, windowFeatures) {
+        console.log('Blocked popup to:', url);
+        return null; // Prevent opening
+    };
+
+    // 2. Block external link clicks
+    document.addEventListener('click', function(e) {
+        let target = e.target;
+        while(target && target.tagName !== 'A') {
+            target = target.parentNode;
+        }
+        if(target && target.tagName === 'A' && target.href) {
+            // Allow our injected ad link
+            if(target.className.includes('system-injected-ad')) return;
+            
+            // Block if it's an external http/https link
+            const url = new URL(target.href, window.location.href);
+            if(url.protocol.startsWith('http') && url.hostname !== window.location.hostname) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('Blocked external link to:', target.href);
+            }
+        }
+    }, true); // use capture phase to catch event early
+})();
+</script>
+
+<!-- RECTANGULAR BANNER PLACEHOLDER -->
+<div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 2147483647; display: flex; flex-direction: column; align-items: center; pointer-events: auto;">
+  <a href="https://your-other-website.com" target="_blank" class="system-injected-ad" style="display: flex; justify-content: center; align-items: center; width: 320px; height: 50px; background-color: #eab308; color: #1e3a8a; text-decoration: none; font-family: Arial, sans-serif; font-weight: 900; font-size: 16px; border: 2px solid #ca8a04; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    YOUR AD HERE
+  </a>
+</div>
+<!-- /SYSTEM_INJECTED_AD_BLOCKER -->
+
+</body>
+</html>

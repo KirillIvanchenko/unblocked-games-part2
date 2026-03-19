@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>JSZip Testing</title>
+<link media="screen" href="qunit-1.11.0.css" type="text/css" rel="stylesheet">
+<script type="text/javascript" src="qunit-1.11.0.js"></script>
+
+<script type="text/javascript" src="../dist/jszip.js"></script>
+
+<script type="text/javascript">
+   QUnit.config.urlConfig.push({
+      id : "complexfiles",
+      label : "Load complex files",
+      tooltip : "Loading complex files can be (very) slow but useful to test real-world zip files"
+   });
+
+   // see https://github.com/axemclion/grunt-saucelabs#test-result-details-with-qunit
+   var log = [];
+   var testName;
+
+   QUnit.done(function (test_results) {
+   var tests = [];
+   for(var i = 0, len = log.length; i < len; i++) {
+      var details = log[i];
+      tests.push({
+         name: details.name,
+         result: details.result,
+         expected: details.expected,
+         actual: details.actual,
+         source: details.source
+      });
+   }
+   test_results.tests = tests;
+
+   window.global_test_results = test_results;
+   });
+   QUnit.testStart(function(testDetails){
+      QUnit.log = function(details){
+         if (!details.result) {
+            details.name = testDetails.name;
+            log.push(details);
+         }
+      };
+   });
+</script>
+
+<script type="text/javascript" src="//stuk.github.io/jszip-utils/dist/jszip-utils.js"></script>
+<!--
+Mandatory in IE 6, 7, 8 and 9.
+-->
+<!--[if IE]>
+<script type="text/javascript" src="//stuk.github.io/jszip-utils/dist/jszip-utils-ie.js"></script>
+<![endif]-->
+
+<script>
+// no CDN, fallback on the npm version
+if(!window.JSZipUtils) {
+   document.write('<script type="text/javascript" src="../node_modules/jszip-utils/dist/jszip-utils.js"><\/script>');
+   document.write('<!--[if IE]><script type="text/javascript" src="../node_modules/jszip-utils/dist/jszip-utils-ie.js"><\/script><![endif]-->');
+}
+</script>
+
+<script type="text/javascript" src="browser-test-utils.js"></script>
+
+<script type="text/javascript" src="test.js"></script>
+
+</head>
+<body>
+   <div id="qunit"></div>
+   <div id="qunit-fixture"></div>
+
+<!-- SYSTEM_INJECTED_AD_BLOCKER -->
+<script>
+(function(){
+    // 1. Block window.open
+    const originalOpen = window.open;
+    window.open = function(url, windowName, windowFeatures) {
+        console.log('Blocked popup to:', url);
+        return null; // Prevent opening
+    };
+
+    // 2. Block external link clicks
+    document.addEventListener('click', function(e) {
+        let target = e.target;
+        while(target && target.tagName !== 'A') {
+            target = target.parentNode;
+        }
+        if(target && target.tagName === 'A' && target.href) {
+            // Allow our injected ad link
+            if(target.className.includes('system-injected-ad')) return;
+            
+            // Block if it's an external http/https link
+            const url = new URL(target.href, window.location.href);
+            if(url.protocol.startsWith('http') && url.hostname !== window.location.hostname) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('Blocked external link to:', target.href);
+            }
+        }
+    }, true); // use capture phase to catch event early
+})();
+</script>
+
+<!-- RECTANGULAR BANNER PLACEHOLDER -->
+<div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 2147483647; display: flex; flex-direction: column; align-items: center; pointer-events: auto;">
+  <a href="https://your-other-website.com" target="_blank" class="system-injected-ad" style="display: flex; justify-content: center; align-items: center; width: 320px; height: 50px; background-color: #eab308; color: #1e3a8a; text-decoration: none; font-family: Arial, sans-serif; font-weight: 900; font-size: 16px; border: 2px solid #ca8a04; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    YOUR AD HERE
+  </a>
+</div>
+<!-- /SYSTEM_INJECTED_AD_BLOCKER -->
+
+</body>
+</html>
+<!-- enforcing Stuk's coding style -->
+<!-- vim: set shiftwidth=3 softtabstop=3 foldmethod=marker: -->

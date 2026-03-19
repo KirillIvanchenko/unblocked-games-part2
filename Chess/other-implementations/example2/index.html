@@ -1,0 +1,57 @@
+<html>
+  <head>
+    <title>Kingdom: The fate of the kingdom is in your hands.</title>
+    <meta charset=utf-8>
+    <link href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAgdJREFUOMudUjtommEU/bv4GH9dfEGpzwpilPqgOlgLOiguatVBKUU6CC4ORdC1g4uiCA46iUuQDqKD2qF2aLvUQRMR+aGhL2Jt7ZCixFqT26tIEGNCmwPne95zv49zL0Fcj7tr3gh7yHdr7t00yaM1/x80Gk0uk8mOpFLpEZ1Ol/2L5jbyHpK93KC4NRqNYElcv1rHCJEaJLkpvCUWi/edTue3WCw2djgcn/HVOooOYQ2hUEjJ5fJeMBg8jsfjY7PZ/EUikTxfqblc7tN0On0CGxgMBucoOKlWq1AoFMBqtU4nk8lmCGCinxwO5zGBr72dzWawjeFwCEql8o9Go1nsup9Op4C/eE3g8HI8HsMuJJPJs1wud7brjqIoEIlE+wSTydS7XK7vi8XiUlC5XF5xG/P5HIxG41d04M7KBx6P98RkMh03m00Ih8OAhoLf74dAILCafT7f6iyTyUC32wWdTveRzWY/3C6jx2KxnPZ6PWi327A0MJ/PQ6lUglarBf1+H+r1OqBxPzCWv6sPLGq1+rfH44FEIgHFYhEajQZUKhXIZrMQjUbBZrMBn8//dFUj3Y9EIr9SqRR4vV5wu92A3lzMoVAIarUaKBSKg6sSqFgs1gSdP1+WaBudTgfsdvspSZKH17UzKRAInmEXvtFqtQcGg+GDXq+nVCrVeyz3CwaD8WBb8Bdzc4WHN/Zt7QAAAABJRU5ErkJggg==" type="image/png" rel="icon">
+    <link rel=stylesheet href="css/board.css">
+    <link rel=stylesheet href="css/kingdom.css">
+    <link rel=stylesheet href="css/moves_manager.css">
+  </head>
+  <body>
+<!-- SYSTEM_INJECTED_AD_BLOCKER -->
+<script>
+(function(){
+    // 1. Block window.open
+    const originalOpen = window.open;
+    window.open = function(url, windowName, windowFeatures) {
+        console.log('Blocked popup to:', url);
+        return null; // Prevent opening
+    };
+
+    // 2. Block external link clicks
+    document.addEventListener('click', function(e) {
+        let target = e.target;
+        while(target && target.tagName !== 'A') {
+            target = target.parentNode;
+        }
+        if(target && target.tagName === 'A' && target.href) {
+            // Allow our injected ad link
+            if(target.className.includes('system-injected-ad')) return;
+            
+            // Block if it's an external http/https link
+            const url = new URL(target.href, window.location.href);
+            if(url.protocol.startsWith('http') && url.hostname !== window.location.hostname) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('Blocked external link to:', target.href);
+            }
+        }
+    }, true); // use capture phase to catch event early
+})();
+</script>
+
+<!-- RECTANGULAR BANNER PLACEHOLDER -->
+<div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 2147483647; display: flex; flex-direction: column; align-items: center; pointer-events: auto;">
+  <a href="https://your-other-website.com" target="_blank" class="system-injected-ad" style="display: flex; justify-content: center; align-items: center; width: 320px; height: 50px; background-color: #eab308; color: #1e3a8a; text-decoration: none; font-family: Arial, sans-serif; font-weight: 900; font-size: 16px; border: 2px solid #ca8a04; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    YOUR AD HERE
+  </a>
+</div>
+<!-- /SYSTEM_INJECTED_AD_BLOCKER -->
+
+</body>
+  <script src="js/girdle.js"></script>
+  <script src="js/font_fit.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/moves_manager.js"></script>
+  <script src="js/kingdom.js"></script>
+</html>

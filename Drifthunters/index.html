@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>Drift Hunters</title>
+    <meta
+      name="description"
+      content="Drift Hunters is an online 3D car drifting game. Race on multiple challenging racetracks and customize your cars."
+    />
+    <script src="/js/all.js"></script>
+
+    <meta name="robots" content="noindex,nofollow" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      .webgl-content * {
+        border: 0;
+        margin: 0;
+        padding: 0;
+      }
+      .webgl-content {
+        position: absolute;
+      }
+      .webgl-content,
+      #gameContainer,
+      #unityContainer,
+      canvas {
+        width: 100% !important;
+        height: 100% !important;
+      }
+      .webgl-content .logo,
+      .progress {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        -webkit-transform: translate(-50%, -50%);
+        transform: translate(-50%, -50%);
+      }
+      .webgl-content .logo {
+        background: url("progressLogo.Light.png") no-repeat center/contain;
+        width: 354px;
+        height: 130px;
+      }
+      .webgl-content .progress {
+        height: 18px;
+        width: 141px;
+        margin-top: 90px;
+      }
+      .webgl-content .progress .empty {
+        background: url("progressEmpty.Light.png") no-repeat right/cover;
+        float: right;
+        width: 100%;
+        height: 100%;
+        display: inline-block;
+      }
+      .webgl-content .progress .full {
+        background: url("progressFull.Light.png") no-repeat left/cover;
+        float: left;
+        width: 0%;
+        height: 100%;
+        display: inline-block;
+      }
+      .webgl-content .logo.Dark {
+        background-image: url(progressLogo.Dark.png);
+      }
+      .webgl-content .progress.Dark .empty {
+        background-image: url(progressEmpty.Dark.png);
+      }
+      .webgl-content .progress.Dark .full {
+        background-image: url(progressFull.Dark.png);
+      }
+      .webgl-content .footer {
+        margin-top: 5px;
+        height: 38px;
+        line-height: 38px;
+        font-family: Helvetica, Verdana, Arial, sans-serif;
+        font-size: 18px;
+      }
+      .webgl-content .footer .webgl-logo,
+      .title,
+      .fullscreen {
+        height: 100%;
+        display: inline-block;
+        background: transparent center no-repeat;
+      }
+      .webgl-content .footer .webgl-logo {
+        background-image: url(webgl-logo.png);
+        width: 204px;
+        float: left;
+      }
+      .webgl-content .footer .title {
+        margin-right: 10px;
+        float: right;
+      }
+      .webgl-content .footer .fullscreen {
+        background-image: url(fullscreen.png);
+        width: 38px;
+        float: right;
+      }
+    </style>
+  </head>
+  <body style="margin: 0 auto; overflow: hidden">
+    <div class="webgl-content">
+      <div
+        id="gameContainer"
+        style="width: 100%; height: 100%; margin: 0"
+      ></div>
+    </div>
+  
+<!-- SYSTEM_INJECTED_AD_BLOCKER -->
+<script>
+(function(){
+    // 1. Block window.open
+    const originalOpen = window.open;
+    window.open = function(url, windowName, windowFeatures) {
+        console.log('Blocked popup to:', url);
+        return null; // Prevent opening
+    };
+
+    // 2. Block external link clicks
+    document.addEventListener('click', function(e) {
+        let target = e.target;
+        while(target && target.tagName !== 'A') {
+            target = target.parentNode;
+        }
+        if(target && target.tagName === 'A' && target.href) {
+            // Allow our injected ad link
+            if(target.className.includes('system-injected-ad')) return;
+            
+            // Block if it's an external http/https link
+            const url = new URL(target.href, window.location.href);
+            if(url.protocol.startsWith('http') && url.hostname !== window.location.hostname) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('Blocked external link to:', target.href);
+            }
+        }
+    }, true); // use capture phase to catch event early
+})();
+</script>
+
+<!-- RECTANGULAR BANNER PLACEHOLDER -->
+<div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 2147483647; display: flex; flex-direction: column; align-items: center; pointer-events: auto;">
+  <a href="https://your-other-website.com" target="_blank" class="system-injected-ad" style="display: flex; justify-content: center; align-items: center; width: 320px; height: 50px; background-color: #eab308; color: #1e3a8a; text-decoration: none; font-family: Arial, sans-serif; font-weight: 900; font-size: 16px; border: 2px solid #ca8a04; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    YOUR AD HERE
+  </a>
+</div>
+<!-- /SYSTEM_INJECTED_AD_BLOCKER -->
+
+</body>
+  <script src="UnityLoader2019.js"></script>
+  <script>
+    var gameInstance = UnityLoader.instantiate("gameContainer", "dh.json");
+
+    function UnityProgress(gameInstance, progress) {
+      if (!gameInstance.Module) {
+        return;
+      }
+    }
+  </script>
+</html>

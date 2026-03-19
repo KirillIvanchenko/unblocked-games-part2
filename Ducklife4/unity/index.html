@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf8" />
+    <script src="/js/all.js"></script>
+
+    <style>
+      @import url(https://fonts.googleapis.com/css2?family=Inconsolata&display=swap);
+      body {
+        background: #000;
+        margin: 0;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+      }
+      .container {
+        display: inline-block;
+        position: fixed;
+        margin: auto;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 1;
+      }
+      .info {
+        z-index: 5;
+        padding: 25px;
+        background: #fff;
+        border: 1px solid #000;
+        margin: auto;
+        position: relative;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-content: center;
+        align-items: center;
+        justify-content: space-evenly;
+        gap: 15px;
+        color: #777;
+        font-family: Inconsolata, monospace;
+        user-select: none;
+      }
+      .info .desc {
+        font-weight: 700;
+      }
+      .bar {
+        width: 150px;
+        height: 10px;
+        background: #eee;
+        border: 1px solid #bbb;
+        display: block;
+      }
+      .bar .fill {
+        height: 100%;
+        background: #07d;
+        outline: 1px solid #37a;
+        display: block;
+        z-index: 7;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="info">
+      <div class="desc">Downloading data...</div>
+      <div class="bar"><div class="fill"></div></div>
+    </div>
+    <div
+      class="container"
+      id="container"></div>
+    <script src="unity.js"></script>
+    <script>
+      var info = { wrap: document.querySelector(".info"), bar: document.querySelector(".info .bar .fill") };
+      UnityLoader.instantiate("container", { TOTAL_MEMORY: 268435456, dataUrl: "WebGL.data.unityweb", asmCodeUrl: "WebGL.asm.code.unityweb", asmMemoryUrl: "WebGL.asm.memory.unityweb", asmFrameworkUrl: "WebGL.asm.framework.unityweb" }, { onProgress: (unity, progress) => ((info.bar.style.width = progress * 100 + "%"), progress == 1 && info.wrap.remove()) });
+    </script>
+  
+<!-- SYSTEM_INJECTED_AD_BLOCKER -->
+<script>
+(function(){
+    // 1. Block window.open
+    const originalOpen = window.open;
+    window.open = function(url, windowName, windowFeatures) {
+        console.log('Blocked popup to:', url);
+        return null; // Prevent opening
+    };
+
+    // 2. Block external link clicks
+    document.addEventListener('click', function(e) {
+        let target = e.target;
+        while(target && target.tagName !== 'A') {
+            target = target.parentNode;
+        }
+        if(target && target.tagName === 'A' && target.href) {
+            // Allow our injected ad link
+            if(target.className.includes('system-injected-ad')) return;
+            
+            // Block if it's an external http/https link
+            const url = new URL(target.href, window.location.href);
+            if(url.protocol.startsWith('http') && url.hostname !== window.location.hostname) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('Blocked external link to:', target.href);
+            }
+        }
+    }, true); // use capture phase to catch event early
+})();
+</script>
+
+<!-- RECTANGULAR BANNER PLACEHOLDER -->
+<div style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 2147483647; display: flex; flex-direction: column; align-items: center; pointer-events: auto;">
+  <a href="https://your-other-website.com" target="_blank" class="system-injected-ad" style="display: flex; justify-content: center; align-items: center; width: 320px; height: 50px; background-color: #eab308; color: #1e3a8a; text-decoration: none; font-family: Arial, sans-serif; font-weight: 900; font-size: 16px; border: 2px solid #ca8a04; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    YOUR AD HERE
+  </a>
+</div>
+<!-- /SYSTEM_INJECTED_AD_BLOCKER -->
+
+</body>
+</html>
